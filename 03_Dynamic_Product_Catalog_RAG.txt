@@ -1,0 +1,9 @@
+starter, basic, plan, pricing == [Your Company Name] Starter Plan: Ideal for individuals and small teams. Includes core features and email support. Contact our team for current pricing.
+
+pro, business, enterprise == [Your Company Name] Pro Plan: Full suite of features with priority onboarding, custom workflows, and dedicated account support. Reach out for a custom quote.
+
+hours, timing, open, schedule == Business Hours: Available Monday to Saturday from 9:30 AM to 6:30 PM. Messages received after hours are prioritized on the next business day.
+
+office, address, location, contact, phone, email, call == Contact Details: Reach [Your Company Name] at [Your Phone Number] or [support@example.com]. Website: [https://example.com].
+
+refund, cancel, cancellation, policy == Cancellation & Refund Policy: Please share your order or booking ID so our support team can review eligibility according to your plan terms.

@@ -1,0 +1,30 @@
+================================================================================
+[YOUR COMPANY NAME] – BUSINESS KNOWLEDGE BASE TEMPLATE
+================================================================================
+
+1. COMPANY IDENTITY & CONTACT
+- Brand Name: [Your Company Name]
+- Registered Office Address:
+  [Street Address, Suite / Floor],
+  [City, State / Region – Postal Code, Country]
+- Official Phone / WhatsApp Support: [Your Phone Number]
+- Official Email: [support@example.com]
+- Official Website: [https://example.com]
+- Operating Hours: [Monday – Saturday, 9:30 AM – 6:30 PM]
+
+--------------------------------------------------------------------------------
+2. PRODUCTS & SERVICES PORTFOLIO
+- Product / Service A: [Summary, key features, turnaround time, and reference price]
+- Product / Service B: [Summary, key features, turnaround time, and reference price]
+- Custom Solutions: [How custom requests or quotes are handled]
+
+--------------------------------------------------------------------------------
+3. PRICING, AVAILABILITY & BOOKING RULES
+- Reference Pricing: Share only approved starting rates listed in this knowledge base or the Dynamic Product Catalog.
+- Live Availability: All bookings, stock, or appointment slots must be confirmed with your team before final confirmation.
+- Transparent Disclaimer: Never promise confirmed inventory or unauthorized discounts inside chat.
+
+--------------------------------------------------------------------------------
+4. SERVICE POLICIES & ESCALATION
+- Refund / Cancellation Policy: [Insert your official policy]
+- Privacy & Support: [Insert escalation contact or ticket process]

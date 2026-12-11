@@ -1,0 +1,26 @@
+{
+  "name": "unreal-talker-pro",
+  "version": "2.5.0",
+  "description": "Production-grade WhatsApp AI Copilot & Auto-Reply bot with multi-provider LLM support, smart CRM lead capture, and infinite memory.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run_tests.js",
+    "package": "powershell -ExecutionPolicy Bypass -File ./build-zip.ps1"
+  },
+  "keywords": [
+    "whatsapp",
+    "ai",
+    "chatbot",
+    "chrome-extension",
+    "llm",
+    "lmstudio",
+    "ollama",
+    "openai",
+    "claude",
+    "gemini",
+    "deepseek"
+  ],
+  "author": "Sohel",
+  "license": "MIT"
+}

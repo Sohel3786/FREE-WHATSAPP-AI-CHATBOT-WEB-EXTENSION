@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTP_OS // WORKSPACE</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+  <div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="brand" style="display:flex; align-items:center; justify-content: space-between;">
+        <span>UTP_OS<span style="color:var(--accent)">.</span></span>
+        <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
+          <span id="sidebar-status-dot" class="pulse-dot offline" title="API Status: Disconnected"></span>
+          <button id="btn-popout-tab" title="Open in Full Tab" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; display:flex; align-items:center; justify-content:center; border-radius:6px; transition:var(--transition);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      
+      <button class="nav-btn active" data-target="tab-dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Dashboard
+      </button>
+      
+      <button class="nav-btn" data-target="tab-engine">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        Settings & AI
+      </button>
+
+      <button class="nav-btn" data-target="tab-chat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        Chat & Auto-Reply
+      </button>
+
+      <button class="nav-btn" data-target="tab-products">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        Product Catalog
+      </button>
+
+      <button class="nav-btn" data-target="tab-templates">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        Templates
+      </button>
+
+      <button class="nav-btn" data-target="tab-vault">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        Media Vault
+      </button>
+
+      <button class="nav-btn" data-target="tab-leads">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Leads & CRM
+      </button>
+
+      <button class="nav-btn" data-target="tab-memory">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path><path d="M12 6v6l4 2"></path></svg>
+        Memory & Ledger
+      </button>
+
+      <button class="nav-btn" data-target="tab-logs">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        System Logs
+      </button>
+
+      <div class="nav-footer" style="margin-top:auto;">
+        <div style="display:flex; align-items:center; justify-content: space-between; padding:8px 12px; background:var(--bg-body); border-radius:10px; margin-bottom:8px;">
+          <span style="font-size:12px; font-weight:600; color:var(--text-muted);">Dark Theme</span>
+          <label class="saas-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div style="font-size:10px; color:var(--text-muted); text-align:center; padding:4px 0;">Unreal Talker Pro v2.5.0</div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="content">
+      
+      <!-- STATUS TAB -->
+      <section id="tab-dashboard" class="tab-content active">
+        <h1>System Status & Performance</h1>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">REPLIES_TODAY</div><div class="stat-val" id="dash-replies">0</div></div>
+          <div class="stat-card"><div class="stat-label">LEADS_CAPTURED</div><div class="stat-val" id="dash-leads">0</div></div>
+          <div class="stat-card"><div class="stat-label">CONVERSION_RATE</div><div class="stat-val" id="dash-conversion">0%</div></div>
+          <div class="stat-card"><div class="stat-label">PIPELINE_VALUE</div><div class="stat-val" id="dash-pipeline-value" style="color:var(--accent);">₹0</div></div>
+        </div>
+
+        <!-- Visual Analytics Chart Card -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>7-Day Message & Activity Analytics</h3>
+            <span style="font-size:11px; color:var(--text-muted); font-weight:600; font-family:'Space Mono', monospace;">LIVE METRICS</span>
+          </div>
+          <div class="chart-container" id="weekly-chart">
+            <!-- Dynamically populated bars -->
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:12px; color:var(--text-muted);">
+            <div>Primary Customer Intent: <strong id="top-intent-label" style="color:var(--accent);">General Inquiry</strong></div>
+            <div>Avg Processing Latency: <strong style="color:var(--success);">&lt; 3.2s</strong></div>
+          </div>
+        </div>
+
+        <!-- System State Backup & Recovery -->
+        <div class="card" style="margin-top:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3>💾 System State Backup & Disaster Recovery</h3>
+            <span style="font-size:11px; color:var(--text-muted); font-weight:600;">1-Click State Archive</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:14px;">Safely export or restore all LLM settings, prompts, catalog items, response templates, and captured leads to a portable JSON file.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button id="btn-export-backup" class="btn-primary" style="flex:1; min-width:180px;">📥 Download Backup (.json)</button>
+            <label class="btn-secondary" style="flex:1; min-width:180px; text-align:center; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; font-size:13px; font-weight:600; border-radius:10px;">
+              📤 Restore State (.json)
+              <input type="file" id="input-restore-backup" accept=".json" style="display:none;">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENGINE TAB (API & Safety) -->
+      <section id="tab-engine" class="tab-content hidden">
+        <h1>Settings & AI Engine</h1>
+        
+        <div class="card">
+          <h3>SETUP LLM API</h3>
+          <select id="provider-select">
+            <option value="lmstudio">LM Studio (Local Server: 1234)</option>
+            <option value="ollama">Ollama (Local Server: 11434)</option>
+            <option value="vllm">vLLM / Inference Server (Local: 8000)</option>
+            <option value="nvidia">NVIDIA NIM (build.nvidia.com)</option>
+            <option value="openai">OpenAI (ChatGPT)</option>
+            <option value="claude">Claude (Anthropic)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="local-compatible">Custom OpenAI-Compatible API</option>
+          </select>
+          
+          <div id="group-base-url" style="display:none;">
+            <input type="url" id="base-url" placeholder="Base URL (e.g., http://localhost:1234)">
+          </div>
+          
+          <div id="group-api-key">
+            <input type="password" id="api-key" placeholder="API_KEY (Leave blank for LM Studio)">
+          </div>
+
+          <div class="setting-group" style="margin-top: 12px; margin-bottom: 12px;">
+            <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">Local LLM Timeout (Seconds)</label>
+            <input type="number" id="llm-timeout" class="input-field" min="60" max="900" placeholder="e.g., 300 for 5 minutes" style="width: 100%; margin-bottom: 0;">
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Increase this if your reasoning model takes a long time to "think".</p>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+             <input type="text" id="model-name" placeholder="Model Name (e.g. gpt-4o)" style="flex:2; margin-bottom:0;">
+             <button id="btn-refresh-models" class="btn-secondary" style="flex:1;">⟳ Fetch Models</button>
+          </div>
+          
+          <select id="model-select" style="margin-bottom: 16px;">
+             <option value="">-- Or select fetched model --</option>
+          </select>
+
+          <div style="display:flex; gap:12px;">
+            <button id="btn-test-conn" class="btn-primary" style="flex:1;">Test Connection</button>
+            <button id="btn-save-settings" class="btn-secondary" style="flex:1;">Save Settings</button>
+          </div>
+          <div id="provider-badge" style="margin-top:12px; font-size:13px; font-weight:600; text-align:center;"></div>
+
+          <!-- Model Capabilities Scanner -->
+          <div class="setting-group" style="margin-top:20px; padding-top:16px; border-top:1px dashed var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label style="margin:0;">Model Capabilities</label>
+              <span id="model-badge-status" style="font-size:10px; background:var(--bg-body); padding:4px 8px; border-radius:12px; color:var(--text-muted); font-weight:600;">Awaiting Sync...</span>
+            </div>
+            <div id="model-capabilities-box" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <span id="cap-text" style="font-size:11px; padding:6px 12px; border-radius:20px; border:1px solid #cbd5e1; color:#94a3b8; font-weight:600; transition:0.3s;">💬 Text Engine</span>
+              <span id="cap-rag" style="font-size:11px; padding:6px 12px; border-radius:20px; border:1px solid #cbd5e1; color:#94a3b8; font-weight:600; transition:0.3s;">📚 Local RAG</span>
+              <span id="cap-vision" style="font-size:11px; padding:6px 12px; border-radius:20px; border:1px solid #cbd5e1; color:#94a3b8; font-weight:600; transition:0.3s;">👁️ Vision (Multimodal)</span>
+            </div>
+          </div>
+
+          <!-- Vision Engine Toggle -->
+          <div class="setting-group" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; background:#f0fdf4; padding:16px; border-radius:10px; border:1px solid #bbf7d0;">
+            <div>
+              <strong style="font-size:13px; color:#166534;">Enable Vision Processing</strong>
+              <div style="font-size:11px; color:#15803d; margin-top:4px; max-width:280px; line-height:1.4;">Allow the AI to read customer screenshots (e.g. competitor itineraries). Requires a compatible Vision model.</div>
+            </div>
+            <label class="saas-switch">
+              <input type="checkbox" id="toggle-vision-engine">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Context Window & Token Budget Controls -->
+          <div class="setting-group" style="margin-top:20px; padding-top:16px; border-top:1px dashed var(--border);">
+            <h4 style="margin:0 0 12px 0; font-size:13px; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.5px;">Context Window & Memory Controls</h4>
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Max History Messages</label>
+                <input type="number" id="context-max-history" value="30" min="5" max="100" style="margin-top:4px;">
+              </div>
+              <div>
+                <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Max Character Budget</label>
+                <input type="number" id="context-max-chars" value="15000" min="2000" max="50000" step="1000" style="margin-top:4px;">
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Max Output Tokens</label>
+                <input type="number" id="context-max-output-tokens" value="2048" min="128" max="8192" step="64" style="margin-top:4px;">
+              </div>
+              <div style="display:flex; flex-direction:column; justify-content:flex-end;">
+                <button id="btn-save-context-settings" class="btn-secondary" style="height:38px;">Save Context Limits</button>
+              </div>
+            </div>
+
+            <div style="background:var(--bg-body); padding:10px 14px; border-radius:10px; font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+              <span>Estimated Budget Payload:</span>
+              <strong id="budget-estimate-badge" style="color:var(--accent); font-weight:700;">~3,750 tokens (~46% of 8K context)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3>System Prompt & Industry</h3>
+          </div>
+          <select id="industry-mode">
+            <option value="travel">Travel & Tourism</option>
+            <option value="custom">Custom (General Assistant)</option>
+            <option value="health">Healthcare</option>
+            <option value="customer_care">Customer Support</option>
+            <option value="real_estate">Real Estate</option>
+            <option value="education">Education</option>
+            <option value="finance">Finance</option>
+            <option value="hospitality">Hospitality & Hotels</option>
+          </select>
+          <textarea id="custom-prompt" rows="6" placeholder="Add custom system instructions here..."></textarea>
+          <button id="btn-save-custom-prompt" class="btn-secondary" style="width:auto; padding:8px 20px; margin-top:-8px;">Save Prompt</button>
+        </div>
+
+        <!-- KNOWLEDGE BASE & ROUTING -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>Business Knowledge Base</h3>
+            <div style="display:flex; gap:8px;">
+              <button id="btn-load-sample-preset" class="btn-secondary" style="width:auto; padding:8px 16px;">⟳ Load Sample Presets</button>
+              <button id="btn-save-kb" class="btn-primary" style="width:auto; padding:8px 16px;">Save Knowledge</button>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">Paste company facts, pricing, or instructions here. The AI will use this strictly to answer customer questions.</p>
+          <textarea id="knowledge-base" rows="6" placeholder="Example: Our business hours are 9:30 AM to 6:30 PM (Mon-Sat). Support email: support@example.com..."></textarea>
+        </div>
+
+        <!-- DYNAMIC PRODUCT CATALOG -->
+        <div class="card" style="border-left: 4px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>Dynamic Product Catalog (RAG)</h3>
+            <button id="btn-save-catalog" class="btn-primary" style="width:auto; padding:8px 16px;">Save Catalog</button>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">Bypass AI memory limits. Format as <b>keyword == details</b>. The AI will only load the details if the customer mentions the keyword.</p>
+          <textarea id="product-catalog" rows="6" placeholder="kashmir == 3N/4D Kashmir Family Tour. ₹5,999/person. Includes Dal Lake, Gulmarg, Pahalgam. 100% Pure Veg meals.&#10;usa == 17 Nights Grand USA Tour. Includes NYC, Vegas, Grand Canyon. 100% Pure Veg dining."></textarea>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>Keyword Routing</h3>
+            <button id="btn-save-routes" class="btn-secondary" style="width:auto; padding:8px 16px;">Save Routes</button>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">Format: keyword -> industry_mode (e.g., flight -> travel)</p>
+          <textarea id="keyword-routes" rows="3" placeholder="flight -> travel&#10;hospital -> health"></textarea>
+        </div>
+
+        <!-- CONTACT BLOCKLIST MANAGER -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>Auto-Reply Blocklist</h3>
+            <button id="btn-add-blocklist" class="btn-primary" style="width:auto; padding:8px 16px;">Add Blocked Contact</button>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">Prevent the AI from auto-replying to specific phone numbers or customer names.</p>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input type="text" id="blocklist-input" placeholder="Enter phone number or contact name to block..." style="margin-bottom:0; flex:1;">
+          </div>
+          <div id="blocklist-container"></div>
+        </div>
+
+        <!-- CRM & WEBHOOK DISPATCH -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div>
+              <h3>Enterprise Webhook Dispatch</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin:0;">HTTP POST captured lead events directly to Zapier, Make, n8n, or your custom CRM.</p>
+            </div>
+            <label class="saas-switch">
+              <input type="checkbox" id="webhook-active-toggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <input type="url" id="engine-webhook-url" placeholder="https://hooks.zapier.com/hooks/catch/..." style="flex:3; margin-bottom:0;">
+            <button id="btn-test-engine-webhook" class="btn-secondary" style="flex:1;">Ping Test</button>
+            <button id="btn-save-engine-webhook" class="btn-primary" style="flex:1;">Save Hook</button>
+          </div>
+          <div id="webhook-test-result" style="margin-top:8px; font-size:11px; font-family:'Space Mono', monospace; display:none;"></div>
+        </div>
+      </section>
+
+      <!-- CHAT & AUTO-REPLY TAB -->
+      <section id="tab-chat" class="tab-content hidden">
+        <h1>Chat & Auto-Reply</h1>
+        
+        <!-- Auto Reply Controls -->
+        <div class="card" style="border-left: 4px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+            <div>
+              <h3>Autonomous Engine</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin:0;">Allow the bot to reply to customers automatically.</p>
+            </div>
+            <label class="saas-switch">
+              <input type="checkbox" id="auto-reply-toggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div style="display:flex; gap:16px;">
+            <div style="flex:1; display:flex; gap:12px;">
+              <div style="flex:2;">
+                <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Target Strategy</label>
+                <select id="auto-target-strategy" style="margin-top:8px; width:100%;">
+                  <option value="unread">Strict: Unread First</option>
+                  <option value="oldest">Strict: Revive Old</option>
+                  <option value="hybrid">Hybrid: Unread -> Fallback to Old</option>
+                  <option value="random">Random: Random Follow-Up</option>
+                  <option value="import_only">Import Only: Scan Chats → Google Sheet (No Replies)</option>
+                </select>
+              </div>
+              <div style="flex:1;">
+                <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Deep Scrolls</label>
+                <input type="number" id="scroll-depth" value="3" min="0" max="20" style="margin-top:8px; width:100%;">
+              </div>
+            </div>
+            <div style="flex:1;">
+              <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Reply Delay (Seconds)</label>
+              <input type="number" id="reply-delay" value="5" min="2" max="60" style="margin-top:8px;">
+            </div>
+          </div>
+          <div id="import-only-strategy-banner" class="hidden" style="margin-top:12px; padding:10px 14px; border-radius:8px; background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; font-size:12px;">
+            📥 <b>Import-Only Strategy Active:</b> When enabled, the bot crawls WhatsApp Web chats one by one, extracts phone numbers and conversation details, and syncs them directly to your Google Sheet. <b>Zero messages will be sent.</b> Configure crawl filters under <b>Leads &amp; CRM</b>.
+          </div>
+          <div style="display:flex; gap:16px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Human Typing</label>
+                <label class="saas-switch"><input type="checkbox" id="human-typing-toggle"><span class="slider"></span></label>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Business Hours</label>
+                <label class="saas-switch"><input type="checkbox" id="business-hours-toggle"><span class="slider"></span></label>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Burst Protect</label>
+                <label class="saas-switch"><input type="checkbox" id="burst-protection-toggle" checked><span class="slider"></span></label>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Daily Limit</label>
+                <label class="saas-switch"><input type="checkbox" id="daily-limit-toggle" checked><span class="slider"></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manual Drafting -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3>Manual AI Drafting</h3>
+            <button id="btn-load-chat" class="btn-secondary" style="width:auto; padding:8px 16px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.27l-5.3 5.3"></path></svg>
+              Sync Active Chat
+            </button>
+          </div>
+          
+          <div style="background:#f8fafc; padding:12px; border-radius:8px; margin-bottom:16px; font-size:12px; display:flex; justify-content:space-between;">
+            <span id="chat-status" style="font-weight:600;">No chat loaded</span>
+            <span id="chat-badge" style="color:var(--text-muted);">0 msgs</span>
+          </div>
+
+          <!-- LIVE WHATSAPP BUBBLE PREVIEW (zero-network local subtle grid backdrop) -->
+          <div style="background: #efeae2; padding: 20px; border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: flex-end; background-image: radial-gradient(rgba(17,27,33,0.06) 1px, transparent 1px); background-size: 16px 16px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);">
+            <div style="background: #d9fdd3; border-radius: 8px 0 8px 8px; padding: 8px 12px; box-shadow: 0 1px 0.5px rgba(11,20,26,.13); width: 85%; position: relative;">
+              <!-- The Bubble Tail -->
+              <div style="position: absolute; top: 0; right: -8px; width: 0; height: 0; border-top: 0 solid transparent; border-left: 10px solid #d9fdd3; border-bottom: 10px solid transparent;"></div>
+              
+              <!-- The Transparent Textarea -->
+              <textarea id="reply-draft" rows="7" placeholder="The AI's generated response will appear here..." style="background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 4px 0 !important; width: 100%; resize: vertical; color: #111b21; font-size: 14.2px; line-height: 1.4; outline: none;"></textarea>
+              
+              <!-- Simulated Time & Read Receipts -->
+              <div style="text-align: right; font-size: 11px; color: #667781; margin-top: -4px; user-select: none;">
+                AI Draft <span style="color: #53bdeb; margin-left: 2px; font-size: 13px; letter-spacing: -2px;">✓✓</span>
+              </div>
+            </div>
+          </div>
+          
+          <div style="display:flex; gap:12px; margin-top:12px;">
+            <button id="btn-generate" class="btn-primary" style="flex:2;">Generate Draft</button>
+            <button id="btn-copy-reply" class="btn-secondary" style="flex:1; justify-content:center;">Copy</button>
+            <button id="btn-insert-reply" class="btn-secondary" style="flex:1; justify-content:center;">Insert</button>
+          </div>
+        </div>
+
+        <!-- AI Chat Playground Sandbox -->
+        <div class="card" style="border-left: 4px solid var(--info);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>🤖 AI Playground & Response Simulator</h3>
+            <span class="badge badge-info">Sandbox Mode</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">Test your LLM prompt, Knowledge Base, and lead extractions live without sending WhatsApp messages.</p>
+
+          <div class="playground-sandbox" id="playground-messages">
+            <div class="playground-msg ai">👋 Hello! Type a sample customer message below to test how the AI will respond.</div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="playground-input" placeholder="Type a test customer question (e.g. What is the price of Kashmir tour?)..." style="flex:1; margin-bottom:0;">
+            <button id="btn-simulate-chat" class="btn-primary" style="width:auto; padding:10px 20px;">Simulate AI</button>
+          </div>
+        </div>
+
+        <!-- Follow Ups -->
+        <div class="card">
+          <h3>Smart Follow-Ups</h3>
+          <div style="display:flex; gap:16px; align-items:flex-end; flex-wrap:wrap;">
+            <div style="flex:1; min-width:120px;">
+              <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Delay (Hours)</label>
+              <input type="number" id="followup-delay" value="24" min="1" style="margin-top:8px;">
+            </div>
+            <div style="flex:1; min-width:120px;">
+              <label style="font-size:12px; font-weight:600; color:var(--text-muted);">Max Attempts</label>
+              <input type="number" id="max-followups" value="3" min="1" style="margin-top:8px;">
+            </div>
+            <button id="btn-schedule-followup" class="btn-primary" style="flex:1; min-width:120px;">Schedule</button>
+          </div>
+          <div id="followup-jobs-list" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </section>
+
+      <!-- PRODUCT CATALOG TAB -->
+      <section id="tab-products" class="tab-content hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <h1 style="margin:0;">Product & Service Catalog</h1>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0 0;">Manage SKUs, prices, stock levels, and generate WhatsApp markdown product cards with 1 click.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-seed-products" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:12px;">⟳ Defaults</button>
+            <button id="btn-export-products" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:12px;">Export JSON</button>
+            <label class="btn-secondary" style="width:auto; padding:8px 14px; font-size:12px; cursor:pointer; display:inline-flex; align-items:center;">
+              Import JSON
+              <input type="file" id="input-import-products" accept=".json" style="display:none;">
+            </label>
+            <button id="btn-open-add-product" class="btn-primary" style="width:auto; padding:8px 16px; font-size:12px;">+ Add Product</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <div class="search-wrapper" style="flex:2; min-width:200px; margin-bottom:0;">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="product-search" placeholder="Search products by title, SKU, tags..." style="margin-bottom:0;">
+            </div>
+            <select id="product-category-filter" style="flex:1; min-width:140px; margin-bottom:0;">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="product-stock-filter" style="flex:1; min-width:140px; margin-bottom:0;">
+              <option value="all">All Stock Statuses</option>
+              <option value="in_stock">In Stock</option>
+              <option value="low_stock">Low Stock</option>
+              <option value="pre_order">Pre-Order</option>
+              <option value="out_of_stock">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="products-grid" class="vault-grid">
+          <div style="text-align:center; padding:40px; color:var(--text-muted); font-size:13px; grid-column:1/-1;">Loading product catalog...</div>
+        </div>
+      </section>
+
+      <!-- TEMPLATES TAB -->
+      <section id="tab-templates" class="tab-content hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <h1 style="margin:0;">Canned Response Templates</h1>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0 0;">Fast pre-written answers with shortcuts (e.g. /welcome) and dynamic {{variables}} interpolation.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-seed-templates" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:12px;">⟳ Defaults</button>
+            <button id="btn-export-templates" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:12px;">Export JSON</button>
+            <label class="btn-secondary" style="width:auto; padding:8px 14px; font-size:12px; cursor:pointer; display:inline-flex; align-items:center;">
+              Import JSON
+              <input type="file" id="input-import-templates" accept=".json" style="display:none;">
+            </label>
+            <button id="btn-open-add-template" class="btn-primary" style="width:auto; padding:8px 16px; font-size:12px;">+ Add Template</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <div class="search-wrapper" style="flex:2; min-width:200px; margin-bottom:0;">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="template-search" placeholder="Search templates by title, shortcut, content..." style="margin-bottom:0;">
+            </div>
+            <select id="template-category-filter" style="flex:1; min-width:140px; margin-bottom:0;">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="templates-grid" class="vault-grid">
+          <div style="text-align:center; padding:40px; color:var(--text-muted); font-size:13px; grid-column:1/-1;">Loading response templates...</div>
+        </div>
+      </section>
+
+      <!-- VAULT TAB -->
+      <section id="tab-vault" class="tab-content hidden">
+        <h1>Media Vault & Quick Snippets</h1>
+
+        <!-- QUICK REPLY SNIPPETS CARD -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>⚡ Quick Reply Snippets</h3>
+            <button id="btn-save-snippet" class="btn-primary" style="width:auto; padding:6px 16px; font-size:12px;">Add Snippet</button>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">Save pre-written message templates that you can quickly copy or insert into chat.</p>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input type="text" id="snippet-title" placeholder="Snippet Title (e.g. Price Quote)" style="flex:1; margin-bottom:0;">
+            <input type="text" id="snippet-text" placeholder="Message content..." style="flex:2; margin-bottom:0;">
+          </div>
+          <div id="snippets-container" class="snippet-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3>Add New Media Node</h3>
+          <input type="text" id="media-keyword" placeholder="TRIGGER_KEYWORD">
+          <input type="file" id="media-file" accept="image/*,application/pdf" multiple>
+          <input type="url" id="media-link" placeholder="HTTPS://_LINK_URL">
+          <button id="btn-save-media" class="btn-nothing" style="margin-top:12px;">INJECT_TO_VAULT</button>
+        </div>
+        <div id="media-vault-list" class="vault-grid"></div>
+      </section>
+
+      <!-- LEADS & CRM TAB -->
+      <section id="tab-leads" class="tab-content hidden">
+        <h1>CRM Webhooks & Leads</h1>
+        <div class="card" style="border-left: 4px solid var(--success);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>Lead Extraction Rules</h3>
+            <button id="btn-save-extraction" class="btn-secondary" style="width:auto; padding:8px 16px;">Save Rules</button>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">List the exact data you want the AI to extract for Google Sheets. (All chats will now be synced).</p>
+          <textarea id="lead-extraction-rules" rows="2" placeholder="Example: Extract Destination, Budget, Travel Dates, and Passenger Count"></textarea>
+        </div>
+        <div class="card">
+          <h3>Webhook URL (POST)</h3>
+          <input type="url" id="crm-webhook-url" placeholder="https://hooks.zapier.com/...">
+          <button id="btn-save-webhook" class="btn-nothing" style="margin-top:12px;">SAVE_WEBHOOK</button>
+        </div>
+        
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Direct Google Sheets Sync</h3>
+            <div style="display:flex; gap:8px;">
+              <button id="btn-sync-all-gsheet" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:12px;">📤 Push All Existing Leads</button>
+              <button id="btn-save-gsheet" class="btn-primary" style="width:auto; padding:8px 16px;">Save Link</button>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:16px;">Skip Zapier and send captured or crawled WhatsApp contacts directly to a Google Sheet in real-time.</p>
+          
+          <div style="display:flex; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
+            <input type="url" id="gsheet-webhook-url" placeholder="Paste your Google Apps Script Web App URL here..." style="flex:3; min-width:220px; margin-bottom:0;">
+            <button id="btn-test-gsheet" class="btn-secondary" style="flex:1; min-width:110px;">Test Sync</button>
+          </div>
+          
+          <details style="margin-top:16px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
+            <summary style="font-size:13px; font-weight:600; cursor:pointer; color:var(--accent); outline:none;">📖 How to connect your Google Sheet (Auto-creates headers!)</summary>
+            <div style="font-size:12px; color:var(--text-main); margin-top:12px; line-height:1.6;">
+              <ol style="padding-left:16px; margin-top:0;">
+                <li>Create a new blank Google Sheet (headers are automatically created in Row 1 on first sync!).</li>
+                <li>In the menu bar, click <b>Extensions &gt; Apps Script</b>.</li>
+                <li>Delete the default code, paste the script below, and click Save.</li>
+                <li>Click <b>Deploy &gt; New Deployment</b> (Select type <b>Web app</b>).</li>
+                <li>Set "Execute as" to <b>Me</b> and "Who has access" to <b>Anyone</b>. Click Deploy &amp; authorize.</li>
+                <li>Copy the generated <b>Web app URL</b> (ending in <code>/exec</code>) and paste it in the input box above!</li>
+              </ol>
+              <div style="position:relative; margin-top:12px;">
+                <button id="btn-copy-gsheet-code" class="btn-secondary" style="position:absolute; top:8px; right:8px; padding:6px 10px; font-size:11px; width:auto;">Copy Code</button>
+                <textarea id="gsheet-code-block" readonly rows="18" style="background:#1e293b; color:#cbd5e1; font-family:'Space Mono', monospace; font-size:11px; margin-bottom:0; width:100%; border:none; resize:none;">
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function normPhone_(raw) {
+  var digits = String(raw || '').replace(/^'/, '').replace(/\D/g, '');
+  if (digits.length > 7) digits = digits.replace(/^0+/, '');
+  return (digits.length >= 7 && digits.length <= 15) ? digits : '';
+}
+
+function phonesMatch_(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (a.length === 10 && b.length > 10 && b.endsWith(a)) return true;
+  if (b.length === 10 && a.length > 10 && a.endsWith(b)) return true;
+  return false;
+}
+
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var payload = JSON.parse(e.postData.contents);
+    var items = Array.isArray(payload.batch) ? payload.batch : [payload];
+
+    // Auto-create headers if sheet is blank
+    if (sheet.getLastRow() === 0) {
+      var headers = [
+        "Timing (IST)", "Name", "Contact No.", "Destination / Topic",
+        "Budget", "Special Requirement", "Status", "Replies Count",
+        "Last Message", "Industry / Source", "Last Chat Time",
+        "Sentiment & Intent", "Messages Scanned"
+      ];
+      sheet.appendRow(headers);
+      sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#e8f5f0");
+    }
+
+    var values = sheet.getDataRange().getValues();
+    var inserted = 0;
+    var updated = 0;
+    var skipped = 0;
+
+    for (var k = 0; k < items.length; k++) {
+      var data = items[k] || {};
+      var rawExtracted = data.extractedInfo || data.requirement || '';
+      var destination = "Pending"; var budget = "Pending"; var special = "Pending";
+
+      if (rawExtracted && rawExtracted !== 'N/A') {
+        var destMatch = rawExtracted.match(/Destination:\s*([^,\n]+)/i);
+        var budgetMatch = rawExtracted.match(/Budget:\s*([^,\n]+)/i);
+        var specialMatch = rawExtracted.match(/(?:Special|Dates|Requirement|Requirements):\s*([^\n]+)/i);
+        if (destMatch) destination = destMatch[1].trim();
+        if (budgetMatch) budget = budgetMatch[1].trim();
+        if (specialMatch) special = specialMatch[1].trim();
+        if (!destMatch && !budgetMatch && !specialMatch) special = rawExtracted.slice(0, 200);
+      }
+
+      var rawPhone = String(data.phoneNumber || data.contactInfo || '').trim();
+      var phoneDigits = normPhone_(rawPhone);
+      var contactName = String(data.customerName || data.chatName || 'Unknown').trim();
+      var sentimentStr = data.sentiment ? (data.sentiment + (data.intent ? " (" + data.intent + ")" : "")) : "";
+
+      var rowData = [
+        Utilities.formatDate(new Date(), "Asia/Kolkata", "dd/MM/yyyy, hh:mm a"),
+        "'" + contactName,
+        rawPhone ? "'" + rawPhone : '',
+        "'" + destination,
+        "'" + budget,
+        "'" + special,
+        data.status || 'Scanned',
+        data.repliesCount || 0,
+        "'" + String(data.lastMessage || data.score || '').slice(0, 400),
+        data.industry || data.source || 'import_crawl',
+        data.lastChatTime ? "'" + data.lastChatTime : '',
+        sentimentStr,
+        data.messageCount || 0
+      ];
+
+      var foundRow = -1;
+      for (var i = 1; i < values.length; i++) {
+        var rowPhone = String(values[i][2] || '').replace(/^'/, "");
+        var rowDigits = normPhone_(rowPhone);
+        var rowName = String(values[i][1] || '').replace(/^'/, "");
+        if ((phoneDigits && rowDigits && phonesMatch_(phoneDigits, rowDigits)) ||
+            (rawPhone && rowPhone === rawPhone) ||
+            (contactName && contactName !== 'Unknown' && contactName.indexOf('John Doe') === -1 && rowName === contactName)) {
+          foundRow = i + 1;
+          break;
+        }
+      }
+
+      var rowRange;
+      if (foundRow > -1) {
+        if (data.antiDuplicate !== 'upsert' && data.antiDuplicate !== false) {
+          skipped++;
+          continue;
+        }
+        sheet.getRange(foundRow, 1, 1, rowData.length).setValues([rowData]);
+        rowRange = sheet.getRange(foundRow, 1, 1, rowData.length);
+        updated++;
+      } else {
+        sheet.appendRow(rowData);
+        var lastR = sheet.getLastRow();
+        values.push(rowData);
+        rowRange = sheet.getRange(lastR, 1, 1, rowData.length);
+        inserted++;
+      }
+      rowRange.setHorizontalAlignment("left").setVerticalAlignment("middle").setWrap(true);
+    }
+    return jsonOut({ status: "success", count: items.length, inserted: inserted, updated: updated, skipped: skipped });
+  } catch (err) {
+    return jsonOut({ status: "error", message: String(err) });
+  }
+}</textarea>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- IMPORT-ONLY WHATSAPP WEB CRAWLER -->
+        <div class="card" style="border-left: 4px solid #3b82f6;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 style="margin:0;">📥 Import-Only WhatsApp Crawler (Scan Numbers → Google Sheet)</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0 0;">Automatically walks through WhatsApp Web chats one-by-one, extracts phone numbers &amp; details, and streams them to your Google Sheet with <b>ZERO messages sent</b>.</p>
+            </div>
+            <span id="import-crawl-status-badge" style="font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px; background:#f1f5f9; color:var(--text-muted);">Idle</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Chat Filter Scope</label>
+              <select id="import-crawl-filter" style="margin-top:4px; margin-bottom:0; width:100%;">
+                <option value="all">All Chats (Top to Bottom)</option>
+                <option value="unsaved">Unsaved Numbers Only (+91...)</option>
+                <option value="unread">Unread Chats Only</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Scan Delay (Seconds/Chat)</label>
+              <input type="number" id="import-crawl-delay" value="2" min="1" max="30" style="margin-top:4px; margin-bottom:0; width:100%;">
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Max Chats Limit (0 = All)</label>
+              <input type="number" id="import-crawl-max" value="0" min="0" max="5000" style="margin-top:4px; margin-bottom:0; width:100%;">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:16px; flex-wrap:wrap; padding:10px 12px; background:var(--bg-body); border-radius:8px; margin-bottom:14px; font-size:12px;">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;" title="Never save or push the same phone number twice across CRM &amp; Google Sheets">
+              <input type="checkbox" id="import-anti-duplicate-toggle" checked style="width:auto; margin:0;">
+              <span>Anti-Duplication (Skip Existing Numbers)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="import-deep-phone-toggle" checked style="width:auto; margin:0;">
+              <span>Deep Contact Info Phone Lookup</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="import-ai-extract-toggle" style="width:auto; margin:0;">
+              <span>AI Field Extraction (Optional, Read-Only)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="import-include-groups-toggle" style="width:auto; margin:0;">
+              <span>Include Group Chats</span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button id="btn-start-import-crawl" class="btn-primary" style="flex:2; min-width:180px;">▶ Start Import-Only Scan</button>
+            <button id="btn-stop-import-crawl" class="btn-danger" style="flex:1; min-width:120px;" disabled>⏹ Stop Scan</button>
+            <button id="btn-reset-import-cache" class="btn-secondary" style="flex:1; min-width:140px;" title="Clear already-scanned chat list to re-crawl from top">↺ Reset Scanned Cache</button>
+          </div>
+
+          <div id="import-crawl-live-stats" style="margin-top:12px; padding:10px 14px; border-radius:8px; background:#f8fafc; border:1px solid var(--border); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span>Scanned: <strong id="import-stat-scanned">0</strong> &nbsp;|&nbsp; Sheet Synced: <strong id="import-stat-synced" style="color:var(--success);">0</strong> &nbsp;|&nbsp; Dupes Skipped: <strong id="import-stat-dupes" style="color:var(--warning);">0</strong> &nbsp;|&nbsp; Cached Skip List: <strong id="import-stat-cached">0</strong></span>
+            <span id="import-stat-current" style="color:var(--text-muted); font-family:'Space Mono', monospace; font-size:11px;">Ready</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="leads-toolbar-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h3 style="margin:0;">Captured Leads &amp; CRM Pipeline</h3>
+              <span id="lead-count-badge" style="background:var(--accent-light); color:var(--accent); font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px;">0</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <div style="display:flex; background:var(--bg-body); border-radius:20px; padding:3px; border:1px solid var(--border);">
+                <button id="btn-view-table" style="padding:5px 12px; border-radius:18px; border:none; background:var(--accent); color:white; font-size:11px; font-weight:700; cursor:pointer;">📋 Table</button>
+                <button id="btn-view-kanban" style="padding:5px 12px; border-radius:18px; border:none; background:transparent; color:var(--text-muted); font-size:11px; font-weight:600; cursor:pointer;">📊 Kanban</button>
+              </div>
+              <button id="btn-dedupe-leads" class="btn-secondary" style="width:auto; padding:6px 12px; font-size:11px;" title="Merge &amp; remove duplicate phone numbers from CRM">🧹 Dedupe</button>
+              <button id="btn-clear-leads" class="btn-secondary" style="width:auto; padding:6px 12px; font-size:11px;">Clear</button>
+              <button id="btn-export-csv" class="btn-primary" style="width:auto; padding:6px 12px; font-size:11px;">Export CSV</button>
+              <button id="btn-export-json" class="btn-secondary" style="width:auto; padding:6px 12px; font-size:11px;">JSON</button>
+              <button id="btn-export-html-report" class="btn-secondary" style="width:auto; padding:6px 12px; font-size:11px;">🖨 Report</button>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <div id="lead-filters" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-filter" data-filter="all" style="padding:6px 14px; border-radius:20px; border:1px solid var(--accent); background:var(--accent-light); color:var(--accent); font-size:11px; font-weight:700; cursor:pointer; transition:0.2s;">All Leads</button>
+              <button class="btn-filter" data-filter="qualified" style="padding:6px 14px; border-radius:20px; border:1px solid var(--border); background:white; color:var(--text-muted); font-size:11px; font-weight:600; cursor:pointer; transition:0.2s;">🔥 Qualified</button>
+              <button class="btn-filter" data-filter="new" style="padding:6px 14px; border-radius:20px; border:1px solid var(--border); background:white; color:var(--text-muted); font-size:11px; font-weight:600; cursor:pointer; transition:0.2s;">🆕 New</button>
+            </div>
+          </div>
+          <div class="search-wrapper" style="margin-bottom:16px;">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="lead-search" placeholder="Search leads by name, contact or details..." style="margin-bottom:0;">
+          </div>
+          <div id="leads-table-container" class="table-container">
+            <table id="leads-table">
+              <thead>
+                <tr>
+                  <th>CUSTOMER NAME</th>
+                  <th>CONTACT INFO</th>
+                  <th>EXTRACTED DETAILS</th>
+                  <th>REPLIES</th>
+                  <th>STATUS</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="leads-body">
+              </tbody>
+            </table>
+          </div>
+          <div id="leads-kanban-board" class="kanban-board hidden">
+            <!-- Dynamically populated 6 Kanban columns -->
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMORY & LEDGER EXPLORER TAB -->
+      <section id="tab-memory" class="tab-content hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div>
+            <h1 style="margin:0;">Memory & Ledger Explorer</h1>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0 0;">Inspect raw recorded conversation history, view AI customer facts, and inject manual memory notes.</p>
+          </div>
+          <button id="btn-refresh-memory-tab" class="btn-secondary" style="width:auto; padding:8px 16px;">⟳ Refresh Ledger</button>
+        </div>
+
+        <div class="memory-layout-grid">
+          <!-- Contact Directory List -->
+          <div class="card" style="display:flex; flex-direction:column; padding:16px; overflow:hidden;">
+            <div class="search-wrapper" style="margin-bottom:12px;">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="memory-contact-search" placeholder="Search contacts..." style="margin-bottom:0;">
+            </div>
+
+            <div id="memory-contacts-list" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+              <div style="text-align:center; padding:30px; color:var(--text-muted); font-size:12px;">Loading contacts memory...</div>
+            </div>
+          </div>
+
+          <!-- Conversation Inspector & Memory Notes -->
+          <div class="card" style="display:flex; flex-direction:column; padding:16px; overflow:hidden;">
+            <div id="memory-detail-header" style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:12px;">
+              <div>
+                <h3 id="memory-selected-contact-name" style="margin:0; font-size:16px; color:var(--text-main);">Select a contact</h3>
+                <span id="memory-selected-contact-meta" style="font-size:11px; color:var(--text-muted);">Select any contact from the left menu to view transcript & memory</span>
+              </div>
+              <div id="memory-action-btns" style="display:none; gap:8px;">
+                <button id="btn-export-transcript" class="btn-secondary" style="width:auto; padding:6px 12px; font-size:11px;">📥 Export Log</button>
+                <button id="btn-delete-contact-memory" class="btn-danger" style="width:auto; padding:6px 12px; font-size:11px;">🗑 Clear Memory</button>
+              </div>
+            </div>
+
+            <!-- Manual Memory & Fact Injector Card -->
+            <div id="memory-notes-card" style="display:none; background:var(--bg-body); border-radius:10px; padding:12px; margin-bottom:12px; border:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:11px; font-weight:700; text-transform: uppercase; color:var(--accent);">🧠 Long-Term Memory Notes (Injected into AI)</span>
+                <span id="memory-extracted-badge" style="font-size:10px; color:var(--text-muted);">AI Extracted: N/A</span>
+              </div>
+              <textarea id="memory-manual-notes-input" rows="2" placeholder="Add custom persistent notes for this customer (e.g. Budget 30k, wants call on Monday)..." style="font-size:12px; padding:8px; margin-bottom:8px; width:100%; box-sizing:border-box;"></textarea>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10px; color:var(--text-muted);">These notes are permanently remembered by the AI bot whenever replying to this contact.</span>
+                <button id="btn-save-memory-note" class="btn-primary" style="width:auto; padding:4px 14px; font-size:11px;">Save Note</button>
+              </div>
+            </div>
+
+            <!-- Transcript Feed -->
+            <div id="memory-transcript-feed" style="flex:1; overflow-y:auto; padding:12px; background:var(--bg-body); border-radius:10px; display:flex; flex-direction:column; gap:10px;">
+              <div style="text-align:center; padding:60px; color:var(--text-muted); font-size:13px;">👈 Select a contact to inspect their conversation transcript.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGS TAB -->
+      <section id="tab-logs" class="tab-content hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <h1 style="margin:0;">System & Interaction Audit Logs</h1>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0 0;">Ring buffer recording up to 1,000 inbound/outbound auto-replies, product cards, drafts, and CRM sync events.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-refresh-interaction-logs" class="btn-secondary" style="width:auto; padding:6px 14px; font-size:11px;">⟳ Refresh</button>
+            <button id="btn-clear-interaction-logs" class="btn-danger" style="width:auto; padding:6px 14px; font-size:11px;">Clear Audit Log</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+            <select id="log-type-filter" style="flex:1; min-width:140px; margin-bottom:0;">
+              <option value="all">All Action Types</option>
+              <option value="auto_reply">Auto-Replies</option>
+              <option value="import_crawl">Import Crawl / Sheet Sync</option>
+              <option value="product_card">Product Cards</option>
+              <option value="template">Templates</option>
+              <option value="summary">Summaries (TL;DR)</option>
+              <option value="translation">Translations</option>
+              <option value="webhook">Webhook Dispatches</option>
+            </select>
+            <select id="log-status-filter" style="flex:1; min-width:140px; margin-bottom:0;">
+              <option value="all">All Statuses</option>
+              <option value="success">Success Only</option>
+              <option value="error">Errors Only</option>
+            </select>
+          </div>
+          <div class="table-container" style="max-height:320px; overflow-y:auto;">
+            <table id="interaction-logs-table">
+              <thead>
+                <tr>
+                  <th style="width:140px;">TIME (IST)</th>
+                  <th style="width:110px;">ACTION</th>
+                  <th style="width:140px;">CONTACT</th>
+                  <th>DETAILS / PREVIEW</th>
+                  <th style="width:90px;">LATENCY</th>
+                  <th style="width:80px;">STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="interaction-logs-body">
+                <tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">No interaction logs recorded yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Raw Service Worker Logs</h3>
+          <div id="logs-container" class="terminal-box" style="height:220px;"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PRODUCT -->
+  <div id="modal-product" class="modal-overlay hidden" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:9999;">
+    <div class="card" style="width:100%; max-width:540px; max-height:90vh; overflow-y:auto; margin:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 id="modal-product-title" style="margin:0;">Add New Product / Package</h3>
+        <button id="modal-product-close" style="background:none; border:none; font-size:22px; cursor:pointer; color:var(--text-muted);">&times;</button>
+      </div>
+      <input type="hidden" id="prod-form-id">
+      <div style="display:flex; gap:12px;">
+        <div style="flex:2;">
+          <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Product / Tour Name *</label>
+          <input type="text" id="prod-form-title" placeholder="e.g. Kashmir 5N/6D Paradise Tour" required>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:11px; font-weight:600; color:var(--text-muted);">SKU / Code</label>
+          <input type="text" id="prod-form-sku" placeholder="KSH-001">
+        </div>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <div style="flex:1;">
+          <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Category</label>
+          <input type="text" id="prod-form-category" placeholder="Domestic Packages">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Price (₹)</label>
+          <input type="number" id="prod-form-price" placeholder="24999" min="0">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Stock Status</label>
+          <select id="prod-form-stock">
+            <option value="in_stock">In Stock</option>
+            <option value="low_stock">Low Stock</option>
+            <option value="pre_order">Pre-Order</option>
+            <option value="out_of_stock">Out of Stock</option>
+          </select>
+        </div>
+      </div>
+      <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Short Description</label>
+      <textarea id="prod-form-desc" rows="3" placeholder="Srinagar, Gulmarg, Pahalgam with 3-star stay, shikara ride, and daily breakfast/dinner included."></textarea>
+      <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Highlights / Tags (comma-separated)</label>
+      <input type="text" id="prod-form-tags" placeholder="Honeymoon, Family, Snow, Flights Available">
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button id="modal-product-cancel" class="btn-secondary" style="width:auto; padding:8px 18px;">Cancel</button>
+        <button id="modal-product-save" class="btn-primary" style="width:auto; padding:8px 22px;">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT TEMPLATE -->
+  <div id="modal-template" class="modal-overlay hidden" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:9999;">
+    <div class="card" style="width:100%; max-width:540px; max-height:90vh; overflow-y:auto; margin:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 id="modal-template-title" style="margin:0;">Add Response Template</h3>
+        <button id="modal-template-close" style="background:none; border:none; font-size:22px; cursor:pointer; color:var(--text-muted);">&times;</button>
+      </div>
+      <input type="hidden" id="tmpl-form-id">
+      <div style="display:flex; gap:12px;">
+        <div style="flex:2;">
+          <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Template Title *</label>
+          <input type="text" id="tmpl-form-title" placeholder="e.g. Welcome & Brochure" required>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Shortcut Trigger</label>
+          <input type="text" id="tmpl-form-shortcut" placeholder="/welcome">
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Category</label>
+        <input type="text" id="tmpl-form-category" placeholder="Greeting, Pricing, Followup, Policy">
+      </div>
+      <label style="font-size:11px; font-weight:600; color:var(--text-muted);">Message Body (Use {{variables}} like {{name}}, {{price}}, {{product}})</label>
+      <textarea id="tmpl-form-content" rows="6" placeholder="Hi {{name}}! 👋 Thank you for contacting us. Our team is excited to assist you with {{product}}. Here are the details..."></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button id="modal-template-cancel" class="btn-secondary" style="width:auto; padding:8px 18px;">Cancel</button>
+        <button id="modal-template-save" class="btn-primary" style="width:auto; padding:8px 22px;">Save Template</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VARIABLE INTERPOLATION PROMPT -->
+  <div id="modal-interpolate" class="modal-overlay hidden" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:9999;">
+    <div class="card" style="width:100%; max-width:500px; max-height:90vh; overflow-y:auto; margin:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0;">Fill Dynamic Variables</h3>
+        <button id="modal-interpolate-close" style="background:none; border:none; font-size:22px; cursor:pointer; color:var(--text-muted);">&times;</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">Complete the placeholder variables below to personalize the message:</p>
+      <div id="modal-interpolate-fields" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
+      <div style="background:var(--bg-body); border-radius:8px; padding:10px; margin-bottom:14px;">
+        <span style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">Live Preview:</span>
+        <div id="modal-interpolate-preview" style="font-size:12px; white-space:pre-wrap; color:var(--text-main); font-family:inherit;"></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="modal-interpolate-copy" class="btn-secondary" style="width:auto; padding:8px 16px; font-size:12px;">📋 Copy Text</button>
+        <button id="modal-interpolate-send" class="btn-primary" style="width:auto; padding:8px 18px; font-size:12px;">Send to WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
+
+
